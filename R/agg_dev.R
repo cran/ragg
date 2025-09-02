@@ -39,19 +39,40 @@
 #' plot(sin, -pi, 2*pi)
 #' dev.off()
 #'
-agg_ppm <- function(filename = 'Rplot%03d.ppm', width = 480, height = 480,
-                    units = 'px', pointsize = 12, background = 'white',
-                    res = 72, scaling = 1, snap_rect = TRUE, bg) {
-  if (environmentName(parent.env(parent.frame())) == "knitr" &&
-      deparse(sys.call(), nlines = 1, width.cutoff = 500) == 'dev(filename = filename, width = dim[1], height = dim[2], ...)') {
+agg_ppm <- function(
+  filename = 'Rplot%03d.ppm',
+  width = 480,
+  height = 480,
+  units = 'px',
+  pointsize = 12,
+  background = 'white',
+  res = 72,
+  scaling = 1,
+  snap_rect = TRUE,
+  bg
+) {
+  if (
+    environmentName(parent.env(parent.frame())) == "knitr" &&
+      deparse(sys.call(), nlines = 1, width.cutoff = 500) ==
+        'dev(filename = filename, width = dim[1], height = dim[2], ...)'
+  ) {
     units <- 'in'
   }
   file <- validate_path(filename)
   dim <- get_dims(width, height, units, res)
   background <- if (missing(bg)) background else bg
-  .Call("agg_ppm_c", file, dim[1], dim[2], as.numeric(pointsize), background,
-        as.numeric(res), as.numeric(scaling), as.logical(snap_rect),
-        PACKAGE = 'ragg')
+  .Call(
+    "agg_ppm_c",
+    file,
+    dim[1],
+    dim[2],
+    as.numeric(pointsize),
+    background,
+    as.numeric(res),
+    as.numeric(scaling),
+    as.logical(snap_rect),
+    PACKAGE = 'ragg'
+  )
   invisible()
 }
 
@@ -80,11 +101,24 @@ agg_ppm <- function(filename = 'Rplot%03d.ppm', width = 480, height = 480,
 #' plot(sin, -pi, 2*pi)
 #' dev.off()
 #'
-agg_png <- function(filename = 'Rplot%03d.png', width = 480, height = 480,
-                    units = 'px', pointsize = 12, background = 'white',
-                    res = 72, scaling = 1, snap_rect = TRUE, bitsize = 8, bg) {
-  if (environmentName(parent.env(parent.frame())) == "knitr" &&
-      deparse(sys.call(), nlines = 1, width.cutoff = 500) == 'dev(filename = filename, width = dim[1], height = dim[2], ...)') {
+agg_png <- function(
+  filename = 'Rplot%03d.png',
+  width = 480,
+  height = 480,
+  units = 'px',
+  pointsize = 12,
+  background = 'white',
+  res = 72,
+  scaling = 1,
+  snap_rect = TRUE,
+  bitsize = 8,
+  bg
+) {
+  if (
+    environmentName(parent.env(parent.frame())) == "knitr" &&
+      deparse(sys.call(), nlines = 1, width.cutoff = 500) ==
+        'dev(filename = filename, width = dim[1], height = dim[2], ...)'
+  ) {
     units <- 'in'
   }
   file <- validate_path(filename)
@@ -93,9 +127,19 @@ agg_png <- function(filename = 'Rplot%03d.png', width = 480, height = 480,
   }
   dim <- get_dims(width, height, units, res)
   background <- if (missing(bg)) background else bg
-  .Call("agg_png_c", file, dim[1], dim[2], as.numeric(pointsize), background,
-        as.numeric(res), as.numeric(scaling), as.logical(snap_rect),
-        as.integer(bitsize), PACKAGE = 'ragg')
+  .Call(
+    "agg_png_c",
+    file,
+    dim[1],
+    dim[2],
+    as.numeric(pointsize),
+    background,
+    as.numeric(res),
+    as.numeric(scaling),
+    as.logical(snap_rect),
+    as.integer(bitsize),
+    PACKAGE = 'ragg'
+  )
   invisible()
 }
 #' Draw to a TIFF file
@@ -134,12 +178,25 @@ agg_png <- function(filename = 'Rplot%03d.png', width = 480, height = 480,
 #' plot(sin, -pi, 2*pi)
 #' dev.off()
 #'
-agg_tiff <- function(filename = 'Rplot%03d.tiff', width = 480, height = 480,
-                    units = 'px', pointsize = 12, background = 'white',
-                    res = 72, scaling = 1, snap_rect = TRUE,
-                    compression = 'none', bitsize = 8, bg) {
-  if (environmentName(parent.env(parent.frame())) == "knitr" &&
-      deparse(sys.call(), nlines = 1, width.cutoff = 500) == 'dev(filename = filename, width = dim[1], height = dim[2], ...)') {
+agg_tiff <- function(
+  filename = 'Rplot%03d.tiff',
+  width = 480,
+  height = 480,
+  units = 'px',
+  pointsize = 12,
+  background = 'white',
+  res = 72,
+  scaling = 1,
+  snap_rect = TRUE,
+  compression = 'none',
+  bitsize = 8,
+  bg
+) {
+  if (
+    environmentName(parent.env(parent.frame())) == "knitr" &&
+      deparse(sys.call(), nlines = 1, width.cutoff = 500) ==
+        'dev(filename = filename, width = dim[1], height = dim[2], ...)'
+  ) {
     units <- 'in'
   }
   file <- validate_path(filename)
@@ -159,9 +216,21 @@ agg_tiff <- function(filename = 'Rplot%03d.tiff', width = 480, height = 480,
   }
   dim <- get_dims(width, height, units, res)
   background <- if (missing(bg)) background else bg
-  .Call("agg_tiff_c", file, dim[1], dim[2], as.numeric(pointsize), background,
-        as.numeric(res), as.numeric(scaling), as.logical(snap_rect),
-        as.integer(bitsize), compression, encoding, PACKAGE = 'ragg')
+  .Call(
+    "agg_tiff_c",
+    file,
+    dim[1],
+    dim[2],
+    as.numeric(pointsize),
+    background,
+    as.numeric(res),
+    as.numeric(scaling),
+    as.logical(snap_rect),
+    as.integer(bitsize),
+    compression,
+    encoding,
+    PACKAGE = 'ragg'
+  )
   invisible()
 }
 #' Draw to a JPEG file
@@ -199,12 +268,26 @@ agg_tiff <- function(filename = 'Rplot%03d.tiff', width = 480, height = 480,
 #' plot(sin, -pi, 2*pi)
 #' dev.off()
 #'
-agg_jpeg <- function(filename = 'Rplot%03d.jpeg', width = 480, height = 480,
-                     units = 'px', pointsize = 12, background = 'white',
-                     res = 72, scaling = 1, snap_rect = TRUE, quality = 75,
-                     smoothing = FALSE, method = 'slow', bg) {
-  if (environmentName(parent.env(parent.frame())) == "knitr" &&
-      deparse(sys.call(), nlines = 1, width.cutoff = 500) == 'dev(filename = filename, width = dim[1], height = dim[2], ...)') {
+agg_jpeg <- function(
+  filename = 'Rplot%03d.jpeg',
+  width = 480,
+  height = 480,
+  units = 'px',
+  pointsize = 12,
+  background = 'white',
+  res = 72,
+  scaling = 1,
+  snap_rect = TRUE,
+  quality = 75,
+  smoothing = FALSE,
+  method = 'slow',
+  bg
+) {
+  if (
+    environmentName(parent.env(parent.frame())) == "knitr" &&
+      deparse(sys.call(), nlines = 1, width.cutoff = 500) ==
+        'dev(filename = filename, width = dim[1], height = dim[2], ...)'
+  ) {
     units <- 'in'
   }
   file <- validate_path(filename)
@@ -215,9 +298,21 @@ agg_jpeg <- function(filename = 'Rplot%03d.jpeg', width = 480, height = 480,
   method <- match(method, c('slow', 'fast', 'float')) - 1L
   dim <- get_dims(width, height, units, res)
   background <- if (missing(bg)) background else bg
-  .Call("agg_jpeg_c", file, dim[1], dim[2], as.numeric(pointsize), background,
-        as.numeric(res), as.numeric(scaling), as.logical(snap_rect),
-        as.integer(quality), as.integer(smoothing), method, PACKAGE = 'ragg')
+  .Call(
+    "agg_jpeg_c",
+    file,
+    dim[1],
+    dim[2],
+    as.numeric(pointsize),
+    background,
+    as.numeric(res),
+    as.numeric(scaling),
+    as.logical(snap_rect),
+    as.integer(quality),
+    as.integer(smoothing),
+    method,
+    PACKAGE = 'ragg'
+  )
   invisible()
 }
 #' Draw to a PNG file, modifying transparency on the fly
@@ -239,20 +334,42 @@ agg_jpeg <- function(filename = 'Rplot%03d.jpeg', width = 480, height = 480,
 #' @export
 #' @keywords internal
 #'
-agg_supertransparent <- function(filename = 'Rplot%03d.png', width = 480,
-                                 height = 480, units = 'px', pointsize = 12,
-                                 background = 'white', res = 72, scaling = 1,
-                                 snap_rect = TRUE, alpha_mod = 1, bg) {
-  if (environmentName(parent.env(parent.frame())) == "knitr" &&
-      deparse(sys.call(), nlines = 1, width.cutoff = 500) == 'dev(filename = filename, width = dim[1], height = dim[2], ...)') {
+agg_supertransparent <- function(
+  filename = 'Rplot%03d.png',
+  width = 480,
+  height = 480,
+  units = 'px',
+  pointsize = 12,
+  background = 'white',
+  res = 72,
+  scaling = 1,
+  snap_rect = TRUE,
+  alpha_mod = 1,
+  bg
+) {
+  if (
+    environmentName(parent.env(parent.frame())) == "knitr" &&
+      deparse(sys.call(), nlines = 1, width.cutoff = 500) ==
+        'dev(filename = filename, width = dim[1], height = dim[2], ...)'
+  ) {
     units <- 'in'
   }
   file <- validate_path(filename)
   dim <- get_dims(width, height, units, res)
   background <- if (missing(bg)) background else bg
-  .Call("agg_supertransparent_c", file, dim[1], dim[2], as.numeric(pointsize),
-        background, as.numeric(res), as.numeric(scaling), as.logical(snap_rect),
-        as.double(alpha_mod), PACKAGE = 'ragg')
+  .Call(
+    "agg_supertransparent_c",
+    file,
+    dim[1],
+    dim[2],
+    as.numeric(pointsize),
+    background,
+    as.numeric(res),
+    as.numeric(scaling),
+    as.logical(snap_rect),
+    as.double(alpha_mod),
+    PACKAGE = 'ragg'
+  )
   invisible()
 }
 
@@ -290,19 +407,39 @@ agg_supertransparent <- function(filename = 'Rplot%03d.png', width = 480,
 #' # Look at the output
 #' plot(as.raster(raster))
 #'
-agg_capture <- function(width = 480, height = 480, units = 'px', pointsize = 12,
-                        background = 'white', res = 72, scaling = 1,
-                        snap_rect = TRUE, bg) {
-  if (environmentName(parent.env(parent.frame())) == "knitr" &&
-      deparse(sys.call(), nlines = 1, width.cutoff = 500) == 'dev(filename = filename, width = dim[1], height = dim[2], ...)') {
+agg_capture <- function(
+  width = 480,
+  height = 480,
+  units = 'px',
+  pointsize = 12,
+  background = 'white',
+  res = 72,
+  scaling = 1,
+  snap_rect = TRUE,
+  bg
+) {
+  if (
+    environmentName(parent.env(parent.frame())) == "knitr" &&
+      deparse(sys.call(), nlines = 1, width.cutoff = 500) ==
+        'dev(filename = filename, width = dim[1], height = dim[2], ...)'
+  ) {
     units <- 'in'
   }
   dim <- get_dims(width, height, units, res)
   background <- if (missing(bg)) background else bg
   name <- paste0('agg_capture_', sample(.Machine$integer.max, 1))
-  .Call("agg_capture_c", name, dim[1], dim[2], as.numeric(pointsize),
-        background, as.numeric(res), as.numeric(scaling), as.logical(snap_rect),
-        PACKAGE = 'ragg')
+  .Call(
+    "agg_capture_c",
+    name,
+    dim[1],
+    dim[2],
+    as.numeric(pointsize),
+    background,
+    as.numeric(res),
+    as.numeric(scaling),
+    as.logical(snap_rect),
+    PACKAGE = 'ragg'
+  )
   cap <- function(native = FALSE) {
     current_dev = dev.cur()
     if (names(current_dev)[1] == name) {
@@ -347,18 +484,192 @@ agg_capture <- function(width = 480, height = 480, units = 'px', pointsize = 12,
 #' replayPlot(rec)
 #' dev.off()
 #'
-agg_record <- function(width = 480, height = 480, units = 'px', pointsize = 12,
-                       background = 'white', res = 72, scaling = 1,
-                       snap_rect = TRUE, bg) {
-  if (environmentName(parent.env(parent.frame())) == "knitr" &&
-      deparse(sys.call(), nlines = 1, width.cutoff = 500) == 'dev(filename = filename, width = dim[1], height = dim[2], ...)') {
+agg_record <- function(
+  width = 480,
+  height = 480,
+  units = 'px',
+  pointsize = 12,
+  background = 'white',
+  res = 72,
+  scaling = 1,
+  snap_rect = TRUE,
+  bg
+) {
+  if (
+    environmentName(parent.env(parent.frame())) == "knitr" &&
+      deparse(sys.call(), nlines = 1, width.cutoff = 500) ==
+        'dev(filename = filename, width = dim[1], height = dim[2], ...)'
+  ) {
     units <- 'in'
   }
   dim <- get_dims(width, height, units, res)
   background <- if (missing(bg)) background else bg
   name <- paste0('agg_record_', sample(.Machine$integer.max, 1))
-  .Call("agg_record_c", name, dim[1], dim[2], as.numeric(pointsize),
-        background, as.numeric(res), as.numeric(scaling), as.logical(snap_rect),
-        PACKAGE = 'ragg')
+  .Call(
+    "agg_record_c",
+    name,
+    dim[1],
+    dim[2],
+    as.numeric(pointsize),
+    background,
+    as.numeric(res),
+    as.numeric(scaling),
+    as.logical(snap_rect),
+    PACKAGE = 'ragg'
+  )
+  invisible()
+}
+
+#' Draw to a WebP file
+#'
+#' The WebP format is a raster image format that provides improved lossless (and
+#' lossy) compression for images on the web. Transparency is supported.
+#'
+#' @inheritParams agg_png
+#' @param lossy Use lossy compression. Default is `FALSE`.
+#' @param quality An integer between `0` and `100` defining either the quality
+#' (if using lossy compression) or the compression effort (if using lossless).
+#'
+#' @export
+#'
+#' @examples
+#' file <- tempfile(fileext = '.webp')
+#' agg_webp(file)
+#' plot(sin, -pi, 2*pi)
+#' dev.off()
+#'
+agg_webp <- function(
+  filename = 'Rplot%03d.webp',
+  width = 480,
+  height = 480,
+  units = 'px',
+  pointsize = 12,
+  background = 'white',
+  res = 72,
+  scaling = 1,
+  snap_rect = TRUE,
+  lossy = FALSE,
+  quality = 80,
+  bg
+) {
+  if (
+    environmentName(parent.env(parent.frame())) == "knitr" &&
+      deparse(sys.call(), nlines = 1, width.cutoff = 500) ==
+        'dev(filename = filename, width = dim[1], height = dim[2], ...)'
+  ) {
+    units <- 'in'
+  }
+  if (max(width, height) > 16383) {
+    stop('WebP does not support image width or height larger than 16383 px',
+         call. = FALSE)
+  }
+  if (quality < 0 || quality > 100) {
+    stop('quality must be between 0 and 100', call. = FALSE)
+  }
+  file <- validate_path(filename)
+  dim <- get_dims(width, height, units, res)
+  background <- if (missing(bg)) background else bg
+  .Call(
+    "agg_webp_c",
+    file,
+    dim[1],
+    dim[2],
+    as.numeric(pointsize),
+    background,
+    as.numeric(res),
+    as.numeric(scaling),
+    as.logical(snap_rect),
+    as.logical(lossy),
+    as.integer(quality),
+    PACKAGE = 'ragg'
+  )
+  invisible()
+}
+
+#' Draw an animation to a WebP file
+#'
+#' The WebP format is a raster image format that provides improved lossless (and
+#' lossy) compression for images on the web. Transparency is supported.
+#'
+#' @inheritParams agg_webp
+#' @param filename The name of the file. This function does not perform page
+#'   number substitution as the other devices since it cannot produce multiple
+#'   pages.
+#' @param delay      Per-frame delay in milliseconds (single integer)
+#' @param loop       Number of loops (0 = infinite)
+#'
+#' @seealso [agg_webp()] for static WebP images
+#'
+#' @export
+#'
+#' @examples
+#' \dontrun{
+#' file <- tempfile(fileext = '.webp')
+#' agg_webp_anim(file, delay = 100, loop = 0)
+#' for(i in 1:10) {
+#'   plot(sin(1:100 + i/10), type = 'l', ylim = c(-1, 1))
+#'   dev.flush()
+#' }
+#' dev.off()
+#' }
+agg_webp_anim <- function(
+  filename   = 'Ranim.webp',
+  width      = 480,
+  height     = 480,
+  units      = 'px',
+  pointsize  = 12,
+  background = 'white',
+  res        = 72,
+  scaling    = 1,
+  snap_rect  = TRUE,
+  lossy      = FALSE,
+  quality    = 80,
+  delay      = 100L,
+  loop       = 0L,
+  bg
+) {
+  if (
+    environmentName(parent.env(parent.frame())) == "knitr" &&
+      deparse(sys.call(), nlines = 1, width.cutoff = 500) ==
+        'dev(filename = filename, width = dim[1], height = dim[2], ...)'
+  ) {
+    units <- 'in'
+  }
+
+  if (max(width, height) > 16383) {
+    stop("WebP does not support image width or height larger than 16383 px",
+         call. = FALSE)
+  }
+  if (quality < 0 || quality > 100) {
+    stop('quality must be between 0 and 100', call. = FALSE)
+  }
+  if (delay < 0) {
+    stop('delay must be non-negative', call. = FALSE)
+  }
+  if (loop < 0) {
+    stop('loop count must be non-negative', call. = FALSE)
+  }
+
+  file <- validate_path(filename)
+  dim <- get_dims(width, height, units, res)
+  background <- if (missing(bg)) background else bg
+
+  .Call(
+    "agg_webp_anim_c",
+    file,
+    dim[1],
+    dim[2],
+    as.numeric(pointsize),
+    background,
+    as.numeric(res),
+    as.numeric(scaling),
+    as.logical(snap_rect),
+    as.logical(lossy),
+    as.integer(quality),
+    as.integer(delay),
+    as.integer(loop),
+    PACKAGE = "ragg"
+  )
+
   invisible()
 }

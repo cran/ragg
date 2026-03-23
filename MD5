@@ -1,8 +1,8 @@
-42dfe931971a14525e9b0d58479c5242 *DESCRIPTION
+efbad4f5922e3c6f71f0d3bcdfbe6047 *DESCRIPTION
 53cce1c774dc14c60b3f3e7083f179a7 *LICENSE
 c4d2281fabe13eaef0a344d82129875c *LICENSE.note
 9f0b6149d8b791ca21dab94d1e8ecd12 *NAMESPACE
-65e68d7dedb62c61f2f21976f19a7a59 *NEWS.md
+f628248c4061a5b651c3439eb761234f *NEWS.md
 c493df1111cac27aad606eb59fba49d9 *R/aaa.R
 9869e59c974c828b9d623e3e336da15b *R/agg_dev.R
 3b9296db62fd654240a37cb0c7e5dddd *R/ragg-package.R
@@ -22,7 +22,7 @@ f6c332e47ce39838302c65a6dfe02f04 *man/agg_tiff.Rd
 1c1743e84f76cc5f4d475825450f93a7 *man/figures/logo.png
 d77cf97fa1b5c4bfb1c5ee714a7e9f0b *man/ragg-package.Rd
 dee794901f050af1cb9cfb9d28d14032 *man/reexports.Rd
-13efb2ddf30f17cdbe5d48f86a5bf4e5 *src/AggDevice.h
+13423a49743f23e8f6e648099e235672 *src/AggDevice.h
 1eb1499c98cc4088fb563ff645587f6f *src/AggDevice16.h
 7a887509e9f6d681868a926cfd8cfa38 *src/AggDeviceCapture.h
 089b94198ad92042b772911b2376da85 *src/AggDeviceJpeg.h
@@ -182,7 +182,7 @@ ee8d61d1554f7db0c816b9d6899386a6 *src/init_device.h
 f652e7f489b2e67dd3fd1933e4868d2a *src/png_dev.cpp
 d6ba0b015ec6ad469e080f204bae8615 *src/ppm_dev.cpp
 68256a7e07be1a0ac5bc121dd2725ae7 *src/ragg.h
-6b6b0e4fd8c84118a8c26f158bfdb63a *src/record_dev.cpp
+45f1ff1c523cdd874627ec2001081826 *src/record_dev.cpp
 f04e9e64c7f9e0f188dbecdef31c88c7 *src/rendering.h
 ef3d595704f6e6037c0b86ecb1fa9284 *src/text_renderer.h
 1f250be6bcaeab911311305115e04f19 *src/tiff_dev.cpp

@@ -2,8 +2,8 @@
 // Anti-Grain Geometry - Version 2.4
 // Copyright (C) 2002-2005 Maxim Shemanarev (http://www.antigrain.com)
 //
-// Permission to copy, use, modify, sell and distribute this software 
-// is granted provided this copyright notice appears in all copies. 
+// Permission to copy, use, modify, sell and distribute this software
+// is granted provided this copyright notice appears in all copies.
 // This software is provided "as is" without express or implied
 // warranty, and with no claim as to its suitability for any purpose.
 //
@@ -16,6 +16,7 @@
 
 #include <cstdio>
 #include <cstring>
+#include <vector>
 #include "agg_font_freetype.h"
 #include "agg_bitset_iterator.h"
 #include "agg_renderer_scanline.h"
@@ -38,7 +39,7 @@ namespace agg
     //
     //------------------------------------------------------------------------------
 
-    static const unsigned crc32tab[256] = 
+    static const unsigned crc32tab[256] =
     {
        0x00000000, 0x77073096, 0xee0e612c, 0x990951ba,
        0x076dc419, 0x706af48f, 0xe963a535, 0x9e6495a3,
@@ -113,10 +114,10 @@ namespace agg
     {
         unsigned crc = (unsigned)~0;
         const unsigned char* p;
-        unsigned len = 0; 
+        unsigned len = 0;
         unsigned nr = size;
 
-        for (len += nr, p = buf; nr--; ++p) 
+        for (len += nr, p = buf; nr--; ++p)
         {
             crc = (crc >> 8) ^ crc32tab[(crc ^ *p) & 0xff];
         }
@@ -148,7 +149,7 @@ namespace agg
                               bool flip_y,
                               const trans_affine& mtx,
                               PathStorage& path)
-    {   
+    {
         typedef typename PathStorage::value_type value_type;
 
         FT_Vector   v_last;
@@ -213,7 +214,7 @@ namespace agg
             y1 = int26p6_to_dbl(v_start.y);
             if(flip_y) y1 = -y1;
             mtx.transform(&x1, &y1);
-            path.move_to(value_type(dbl_to_int26p6(x1)), 
+            path.move_to(value_type(dbl_to_int26p6(x1)),
                          value_type(dbl_to_int26p6(y1)));
 
             while(point < limit)
@@ -230,7 +231,7 @@ namespace agg
                         y1 = int26p6_to_dbl(point->y);
                         if(flip_y) y1 = -y1;
                         mtx.transform(&x1, &y1);
-                        path.line_to(value_type(dbl_to_int26p6(x1)), 
+                        path.line_to(value_type(dbl_to_int26p6(x1)),
                                      value_type(dbl_to_int26p6(y1)));
                         //path.line_to(conv(point->x), flip_y ? -conv(point->y) : conv(point->y));
                         continue;
@@ -263,9 +264,9 @@ namespace agg
                                 if(flip_y) { y1 = -y1; y2 = -y2; }
                                 mtx.transform(&x1, &y1);
                                 mtx.transform(&x2, &y2);
-                                path.curve3(value_type(dbl_to_int26p6(x1)), 
+                                path.curve3(value_type(dbl_to_int26p6(x1)),
                                             value_type(dbl_to_int26p6(y1)),
-                                            value_type(dbl_to_int26p6(x2)), 
+                                            value_type(dbl_to_int26p6(x2)),
                                             value_type(dbl_to_int26p6(y2)));
                                 continue;
                             }
@@ -282,14 +283,14 @@ namespace agg
                             if(flip_y) { y1 = -y1; y2 = -y2; }
                             mtx.transform(&x1, &y1);
                             mtx.transform(&x2, &y2);
-                            path.curve3(value_type(dbl_to_int26p6(x1)), 
+                            path.curve3(value_type(dbl_to_int26p6(x1)),
                                         value_type(dbl_to_int26p6(y1)),
-                                        value_type(dbl_to_int26p6(x2)), 
+                                        value_type(dbl_to_int26p6(x2)),
                                         value_type(dbl_to_int26p6(y2)));
 
-                            //path.curve3(conv(v_control.x), 
-                            //            flip_y ? -conv(v_control.y) : conv(v_control.y), 
-                            //            conv(v_middle.x), 
+                            //path.curve3(conv(v_control.x),
+                            //            flip_y ? -conv(v_control.y) : conv(v_control.y),
+                            //            conv(v_middle.x),
                             //            flip_y ? -conv(v_middle.y) : conv(v_middle.y));
 
                             v_control = vec;
@@ -303,14 +304,14 @@ namespace agg
                         if(flip_y) { y1 = -y1; y2 = -y2; }
                         mtx.transform(&x1, &y1);
                         mtx.transform(&x2, &y2);
-                        path.curve3(value_type(dbl_to_int26p6(x1)), 
+                        path.curve3(value_type(dbl_to_int26p6(x1)),
                                     value_type(dbl_to_int26p6(y1)),
-                                    value_type(dbl_to_int26p6(x2)), 
+                                    value_type(dbl_to_int26p6(x2)),
                                     value_type(dbl_to_int26p6(y2)));
 
-                        //path.curve3(conv(v_control.x), 
-                        //            flip_y ? -conv(v_control.y) : conv(v_control.y), 
-                        //            conv(v_start.x), 
+                        //path.curve3(conv(v_control.x),
+                        //            flip_y ? -conv(v_control.y) : conv(v_control.y),
+                        //            conv(v_start.x),
                         //            flip_y ? -conv(v_start.y) : conv(v_start.y));
                         goto Close;
                     }
@@ -324,9 +325,9 @@ namespace agg
                             return false;
                         }
 
-                        vec1.x = point[0].x; 
+                        vec1.x = point[0].x;
                         vec1.y = point[0].y;
-                        vec2.x = point[1].x; 
+                        vec2.x = point[1].x;
                         vec2.y = point[1].y;
 
                         point += 2;
@@ -349,18 +350,18 @@ namespace agg
                             mtx.transform(&x1, &y1);
                             mtx.transform(&x2, &y2);
                             mtx.transform(&x3, &y3);
-                            path.curve4(value_type(dbl_to_int26p6(x1)), 
+                            path.curve4(value_type(dbl_to_int26p6(x1)),
                                         value_type(dbl_to_int26p6(y1)),
-                                        value_type(dbl_to_int26p6(x2)), 
+                                        value_type(dbl_to_int26p6(x2)),
                                         value_type(dbl_to_int26p6(y2)),
-                                        value_type(dbl_to_int26p6(x3)), 
+                                        value_type(dbl_to_int26p6(x3)),
                                         value_type(dbl_to_int26p6(y3)));
 
-                            //path.curve4(conv(vec1.x), 
-                            //            flip_y ? -conv(vec1.y) : conv(vec1.y), 
-                            //            conv(vec2.x), 
+                            //path.curve4(conv(vec1.x),
+                            //            flip_y ? -conv(vec1.y) : conv(vec1.y),
+                            //            conv(vec2.x),
                             //            flip_y ? -conv(vec2.y) : conv(vec2.y),
-                            //            conv(vec.x), 
+                            //            conv(vec.x),
                             //            flip_y ? -conv(vec.y) : conv(vec.y));
                             continue;
                         }
@@ -375,18 +376,18 @@ namespace agg
                         mtx.transform(&x1, &y1);
                         mtx.transform(&x2, &y2);
                         mtx.transform(&x3, &y3);
-                        path.curve4(value_type(dbl_to_int26p6(x1)), 
+                        path.curve4(value_type(dbl_to_int26p6(x1)),
                                     value_type(dbl_to_int26p6(y1)),
-                                    value_type(dbl_to_int26p6(x2)), 
+                                    value_type(dbl_to_int26p6(x2)),
                                     value_type(dbl_to_int26p6(y2)),
-                                    value_type(dbl_to_int26p6(x3)), 
+                                    value_type(dbl_to_int26p6(x3)),
                                     value_type(dbl_to_int26p6(y3)));
 
-                        //path.curve4(conv(vec1.x), 
-                        //            flip_y ? -conv(vec1.y) : conv(vec1.y), 
-                        //            conv(vec2.x), 
+                        //path.curve4(conv(vec1.x),
+                        //            flip_y ? -conv(vec1.y) : conv(vec1.y),
+                        //            conv(vec2.x),
                         //            flip_y ? -conv(vec2.y) : conv(vec2.y),
-                        //            conv(v_start.x), 
+                        //            conv(v_start.x),
                         //            flip_y ? -conv(v_start.y) : conv(v_start.y));
                         goto Close;
                     }
@@ -396,7 +397,7 @@ namespace agg
             path.close_polygon();
 
        Close:
-            first = last + 1; 
+            first = last + 1;
         }
 
         return true;
@@ -547,7 +548,7 @@ namespace agg
 
 
     //------------------------------------------------------------------------
-    font_engine_freetype_base::font_engine_freetype_base(bool flag32, 
+    font_engine_freetype_base::font_engine_freetype_base(bool flag32,
                                                          unsigned max_faces) :
         m_flag32(flag32),
         m_change_stamp(0),
@@ -558,7 +559,10 @@ namespace agg
         m_char_map(FT_ENCODING_NONE),
         m_signature(new char [256+256-16]),
         m_height(0),
+        m_requested_height(0),
         m_width(0),
+        m_scaling(1.0),
+        m_glyph_scaling(1.0),
         m_hinting(true),
         m_flip_y(false),
         m_library_initialized(false),
@@ -597,8 +601,8 @@ namespace agg
 
 
     //------------------------------------------------------------------------
-    void font_engine_freetype_base::resolution(unsigned dpi) 
-    { 
+    void font_engine_freetype_base::resolution(unsigned dpi)
+    {
         m_resolution = dpi;
         update_char_size();
     }
@@ -638,10 +642,10 @@ namespace agg
 
 
     //------------------------------------------------------------------------
-    bool font_engine_freetype_base::load_font(const char* font_name, 
+    bool font_engine_freetype_base::load_font(const char* font_name,
                                               unsigned face_index,
                                               glyph_rendering ren_type,
-                                              const char* font_mem, 
+                                              const char* font_mem,
                                               const long font_mem_size)
     {
         bool ret = false;
@@ -649,6 +653,12 @@ namespace agg
         if(m_library_initialized)
         {
             m_last_error = 0;
+
+            // Variation coordinates live on the FT_Face, not the engine, so
+            // the requested variation state is invalidated by a face switch.
+            // Callers re-apply it with variations() after loading.
+            m_var_axes.clear();
+            m_var_coords.clear();
 
             int idx = find_face(font_name, face_index);
             if(idx >= 0)
@@ -663,24 +673,24 @@ namespace agg
                 {
                     delete [] m_face_names[0];
                     FT_Done_Face(m_faces[0]);
-                    std::memcpy(m_faces, 
-                           m_faces + 1, 
+                    std::memcpy(m_faces,
+                           m_faces + 1,
                            (m_max_faces - 1) * sizeof(FT_Face));
-                    std::memcpy(m_face_names, 
-                           m_face_names + 1, 
+                    std::memcpy(m_face_names,
+                           m_face_names + 1,
                            (m_max_faces - 1) * sizeof(char*));
-                    std::memcpy(m_face_indices, 
-                           m_face_indices + 1, 
+                    std::memcpy(m_face_indices,
+                           m_face_indices + 1,
                            (m_max_faces - 1) * sizeof(unsigned));
                     m_num_faces = m_max_faces - 1;
                 }
 
                 if (font_mem && font_mem_size)
                 {
-                    m_last_error = FT_New_Memory_Face(m_library, 
-                                                      (const FT_Byte*)font_mem, 
-                                                      font_mem_size, 
-                                                      face_index, 
+                    m_last_error = FT_New_Memory_Face(m_library,
+                                                      (const FT_Byte*)font_mem,
+                                                      font_mem_size,
+                                                      face_index,
                                                       &m_faces[m_num_faces]);
                 }
                 else
@@ -726,15 +736,15 @@ namespace agg
                     case glyph_ren_native_mono:
                         m_glyph_rendering = glyph_ren_native_mono;
                         break;
-                      
+
                     case glyph_ren_native_gray8:
                         m_glyph_rendering = glyph_ren_native_gray8;
                         break;
-                        
+
                     case glyph_ren_native_color: // Not a color font so use gray8
                       m_glyph_rendering = glyph_ren_native_gray8;
                       break;
-                      
+
                     case glyph_ren_outline:
                         if(FT_IS_SCALABLE(m_cur_face))
                         {
@@ -745,7 +755,7 @@ namespace agg
                             m_glyph_rendering = glyph_ren_native_gray8;
                         }
                         break;
-                      
+
                     case glyph_ren_agg_mono:
                         if(FT_IS_SCALABLE(m_cur_face))
                         {
@@ -756,7 +766,7 @@ namespace agg
                             m_glyph_rendering = glyph_ren_native_mono;
                         }
                         break;
-                      
+
                     case glyph_ren_agg_gray8:
                         if(FT_IS_SCALABLE(m_cur_face))
                         {
@@ -767,7 +777,7 @@ namespace agg
                             m_glyph_rendering = glyph_ren_native_gray8;
                         }
                         break;
-                    }  
+                    }
                 }
                 update_signature();
             }
@@ -817,6 +827,10 @@ namespace agg
     bool font_engine_freetype_base::height(double h)
     {
         m_height = int(h * 64.0);
+        // Bitmap-strike snapping overwrites m_height with the strike's
+        // metrics; keep the requested height for the cache signature so
+        // sizes mapping to the same strike don't share cache entries
+        m_requested_height = m_height;
         if(m_cur_face)
         {
             update_char_size();
@@ -838,9 +852,73 @@ namespace agg
     }
 
     //------------------------------------------------------------------------
+    bool font_engine_freetype_base::variations(const int* axes,
+                                               const int* coords,
+                                               unsigned n)
+    {
+        // Fast path: requested state is already in effect
+        if(m_var_axes.size() == n &&
+           (n == 0 ||
+            (std::memcmp(m_var_axes.data(), axes, n * sizeof(int)) == 0 &&
+             std::memcmp(m_var_coords.data(), coords, n * sizeof(int)) == 0)))
+        {
+            return true;
+        }
+        if(!m_cur_face) return false;
+
+        std::vector<int> new_axes;
+        std::vector<int> new_coords;
+
+        FT_MM_Var* mm = 0;
+        bool face_is_variable = FT_Get_MM_Var(m_cur_face, &mm) == 0 && mm != 0;
+        if(face_is_variable && n > 0)
+        {
+            std::vector<FT_Fixed> design(mm->num_axis);
+            for(FT_UInt i = 0; i < mm->num_axis; ++i)
+            {
+                design[i] = mm->axis[i].def;
+            }
+            for(unsigned i = 0; i < n; ++i)
+            {
+                for(FT_UInt j = 0; j < mm->num_axis; ++j)
+                {
+                    if((FT_ULong)(unsigned)axes[i] == mm->axis[j].tag)
+                    {
+                        FT_Fixed v = (FT_Fixed)coords[i];
+                        if(v < mm->axis[j].minimum) v = mm->axis[j].minimum;
+                        if(v > mm->axis[j].maximum) v = mm->axis[j].maximum;
+                        design[j] = v;
+                        new_axes.push_back(axes[i]);
+                        new_coords.push_back(coords[i]);
+                        break;
+                    }
+                }
+            }
+            m_last_error = FT_Set_Var_Design_Coordinates(m_cur_face,
+                                                         design.size(),
+                                                         design.data());
+            FT_Done_MM_Var(m_library, mm);
+        }
+        else
+        {
+            if(mm) FT_Done_MM_Var(m_library, mm);
+            // No (usable) axes requested: reset the face to its default
+            // instance. Non-variable faces simply stay as they are.
+            m_last_error = FT_Set_Var_Design_Coordinates(m_cur_face, 0, 0);
+        }
+        if(m_last_error != 0) return false;
+
+        m_var_axes.swap(new_axes);
+        m_var_coords.swap(new_coords);
+        update_signature();
+        return true;
+    }
+
+
+    //------------------------------------------------------------------------
     void font_engine_freetype_base::hinting(bool h)
-    { 
-        m_hinting = h; 
+    {
+        m_hinting = h;
         if(m_cur_face)
         {
             update_signature();
@@ -849,8 +927,8 @@ namespace agg
 
     //------------------------------------------------------------------------
     void font_engine_freetype_base::flip_y(bool f)
-    { 
-        m_flip_y = f; 
+    {
+        m_flip_y = f;
         if(m_cur_face)
         {
             update_signature();
@@ -882,7 +960,7 @@ namespace agg
 
             unsigned gamma_hash = 0;
             if(m_glyph_rendering == glyph_ren_native_gray8 || m_glyph_rendering == glyph_ren_native_color ||
-               m_glyph_rendering == glyph_ren_agg_mono || 
+               m_glyph_rendering == glyph_ren_agg_mono ||
                m_glyph_rendering == glyph_ren_agg_gray8)
             {
                 unsigned char gamma_table[rasterizer_scanline_aa<>::aa_scale];
@@ -895,17 +973,29 @@ namespace agg
             }
 
             std::snprintf(m_signature, sizeof(*m_signature) * (m_name_len + 256),
-                    "%s,%u,%d,%d,%d:%dx%d,%d,%d,%08X", 
+                    "%s,%u,%d,%d,%d:%dx%d,%d,%d,%08X",
                     m_name,
                     m_char_map,
                     m_face_index,
                     int(m_glyph_rendering),
                     m_resolution,
-                    m_height,
+                    m_requested_height,
                     m_width,
                     int(m_hinting),
                     int(m_flip_y),
                     gamma_hash);
+            if(!m_var_axes.empty())
+            {
+                // Variation coordinates change the rendered glyphs, so they
+                // must be part of the cache key
+                char vbuf[16];
+                unsigned var_hash = calc_crc32((const unsigned char*)m_var_axes.data(),
+                                               m_var_axes.size() * sizeof(int)) ^
+                                    calc_crc32((const unsigned char*)m_var_coords.data(),
+                                               m_var_coords.size() * sizeof(int));
+                std::snprintf(vbuf, sizeof(vbuf), ",v%08X", var_hash);
+                std::strcat(m_signature, vbuf);
+            }
             if(m_glyph_rendering == glyph_ren_outline ||
                m_glyph_rendering == glyph_ren_agg_mono ||
                m_glyph_rendering == glyph_ren_agg_gray8)
@@ -913,12 +1003,12 @@ namespace agg
                 double mtx[6];
                 char buf[100];
                 m_affine.store_to(mtx);
-                std::snprintf(buf, sizeof(buf), ",%08X%08X%08X%08X%08X%08X", 
-                    dbl_to_plain_fx(mtx[0]), 
-                    dbl_to_plain_fx(mtx[1]), 
-                    dbl_to_plain_fx(mtx[2]), 
-                    dbl_to_plain_fx(mtx[3]), 
-                    dbl_to_plain_fx(mtx[4]), 
+                std::snprintf(buf, sizeof(buf), ",%08X%08X%08X%08X%08X%08X",
+                    dbl_to_plain_fx(mtx[0]),
+                    dbl_to_plain_fx(mtx[1]),
+                    dbl_to_plain_fx(mtx[2]),
+                    dbl_to_plain_fx(mtx[3]),
+                    dbl_to_plain_fx(mtx[4]),
                     dbl_to_plain_fx(mtx[5]));
                 std::strcat(m_signature, buf);
             }
@@ -958,15 +1048,15 @@ namespace agg
           }
           else if(m_resolution)
             {
-                FT_Set_Char_Size(m_cur_face, 
+                FT_Set_Char_Size(m_cur_face,
                                  m_width,       // char_width in 1/64th of points
                                  m_height,      // char_height in 1/64th of points
-                                 m_resolution,  // horizontal device resolution 
-                                 m_resolution); // vertical device resolution 
+                                 m_resolution,  // horizontal device resolution
+                                 m_resolution); // vertical device resolution
             }
             else
             {
-                FT_Set_Pixel_Sizes(m_cur_face,    
+                FT_Set_Pixel_Sizes(m_cur_face,
                                    m_width >> 6,    // pixel_width
                                    m_height >> 6);  // pixel_height
             }
@@ -976,7 +1066,7 @@ namespace agg
 
 
     //------------------------------------------------------------------------
-    unsigned font_engine_freetype_base::get_glyph_index(unsigned glyph_code) 
+    unsigned font_engine_freetype_base::get_glyph_index(unsigned glyph_code)
     {
       return FT_Get_Char_Index(m_cur_face, glyph_code);
     }
@@ -985,9 +1075,83 @@ namespace agg
     bool font_engine_freetype_base::prepare_glyph(unsigned glyph_index)
     {
         m_glyph_index = glyph_index;
-        m_last_error = FT_Load_Glyph(m_cur_face, 
-                                     m_glyph_index, 
-                                     m_glyph_rendering == glyph_ren_native_color ? FT_LOAD_COLOR : (m_hinting ? FT_LOAD_DEFAULT : FT_LOAD_NO_HINTING));
+        m_glyph_scaling = m_scaling;
+        // Restores a borrowed bitmap strike on scope exit (see below); armed
+        // only when the strike-fallback path ran
+        struct strike_restorer {
+            FT_Face face;
+            int strike;
+            strike_restorer() : face(0), strike(-1) {}
+            ~strike_restorer() { if(face && strike >= 0) FT_Select_Size(face, strike); }
+        } restorer;
+        int load_flags = m_glyph_rendering == glyph_ren_native_color ? FT_LOAD_COLOR : (m_hinting ? FT_LOAD_DEFAULT : FT_LOAD_NO_HINTING);
+        // Embedded bitmap strikes in scalable fonts don't survive the
+        // outline-based rendering pipeline; always load outlines instead.
+        // Bitmap-only fonts are not scalable and are left alone.
+        if(FT_IS_SCALABLE(m_cur_face))
+        {
+            load_flags |= FT_LOAD_NO_BITMAP;
+        }
+        m_last_error = FT_Load_Glyph(m_cur_face,
+                                     m_glyph_index,
+                                     load_flags);
+        if(m_last_error == 0 && !FT_IS_SCALABLE(m_cur_face) &&
+           (m_cur_face->glyph->bitmap.width == 0 ||
+            m_cur_face->glyph->bitmap.rows == 0))
+        {
+            // Bitmap strikes can be sparse per glyph (e.g. Apple Color Emoji
+            // glyphs added in later Unicode versions lack artwork in the
+            // mid-size strikes). Fall back to the nearest strike that
+            // carries the glyph. The strike is only borrowed for the load and
+            // render below; the original strike is restored before returning,
+            // and the requested-to-actual scaling travels with the cached
+            // glyph (m_glyph_scaling) so it renders at the right size.
+            unsigned requested = (unsigned)(m_scaling * m_height);
+            int n_strikes = m_cur_face->num_fixed_sizes;
+            // Remember the currently selected strike so the face can be
+            // returned to it afterwards
+            int orig_strike = -1;
+            for(int i = 0; i < n_strikes; ++i)
+            {
+                if(m_cur_face->available_sizes[i].size ==
+                   (unsigned)m_cur_face->size->metrics.height)
+                { orig_strike = i; break; }
+            }
+            std::vector<char> tried(n_strikes, 0);
+            for(int pass = 0; pass < n_strikes; ++pass)
+            {
+                int best = -1;
+                unsigned best_diff = ~0u;
+                for(int i = 0; i < n_strikes; ++i)
+                {
+                    if(tried[i]) continue;
+                    unsigned size = m_cur_face->available_sizes[i].size;
+                    unsigned diff = size > requested ? size - requested
+                                                     : requested - size;
+                    if(diff < best_diff) { best_diff = diff; best = i; }
+                }
+                if(best < 0) break;
+                tried[best] = 1;
+                if(FT_Select_Size(m_cur_face, best) != 0) continue;
+                m_last_error = FT_Load_Glyph(m_cur_face,
+                                             m_glyph_index,
+                                             load_flags);
+                if(m_last_error != 0) continue;
+                if(m_cur_face->glyph->bitmap.width != 0 &&
+                   m_cur_face->glyph->bitmap.rows != 0)
+                {
+                    m_glyph_scaling = double(requested) /
+                                double(m_cur_face->size->metrics.height);
+                    break;
+                }
+            }
+            // Restore the original strike when leaving this function (after
+            // the glyph has been rendered below, since selecting a strike may
+            // invalidate the glyph slot). This keeps the face in sync with
+            // m_scaling/m_height regardless of which strike served the glyph.
+            restorer.face = m_cur_face;
+            restorer.strike = orig_strike;
+        }
         if(m_last_error == 0)
         {
             switch(m_glyph_rendering)
@@ -996,9 +1160,9 @@ namespace agg
                 m_last_error = FT_Render_Glyph(m_cur_face->glyph, FT_RENDER_MODE_MONO);
                 if(m_last_error == 0)
                 {
-                    decompose_ft_bitmap_mono(m_cur_face->glyph->bitmap, 
+                    decompose_ft_bitmap_mono(m_cur_face->glyph->bitmap,
                                              m_cur_face->glyph->bitmap_left,
-                                             m_flip_y ? -m_cur_face->glyph->bitmap_top : 
+                                             m_flip_y ? -m_cur_face->glyph->bitmap_top :
                                                          m_cur_face->glyph->bitmap_top,
                                              m_flip_y,
                                              m_scanline_bin,
@@ -1007,7 +1171,7 @@ namespace agg
                     m_bounds.y1 = m_scanlines_bin.min_y();
                     m_bounds.x2 = m_scanlines_bin.max_x() + 1;
                     m_bounds.y2 = m_scanlines_bin.max_y() + 1;
-                    m_data_size = m_scanlines_bin.byte_size(); 
+                    m_data_size = m_scanlines_bin.byte_size();
                     m_data_type = glyph_data_mono;
                     m_advance_x = int26p6_to_dbl(m_cur_face->glyph->advance.x);
                     m_advance_y = int26p6_to_dbl(m_cur_face->glyph->advance.y);
@@ -1016,10 +1180,10 @@ namespace agg
                 break;
 
 
-                
+
             case glyph_ren_native_color:
                 m_last_error = FT_Render_Glyph(m_cur_face->glyph, FT_RENDER_MODE_NORMAL);
-              
+
                 if(m_cur_face->glyph->bitmap.pixel_mode == FT_PIXEL_MODE_BGRA) // will fall through to grey render otherwise
                 {
                     if(m_last_error == 0)
@@ -1028,22 +1192,24 @@ namespace agg
                         m_bounds.y1 = m_cur_face->glyph->bitmap_top;
                         m_bounds.x2 = m_bounds.x1 + m_cur_face->glyph->bitmap.width;
                         m_bounds.y2 = m_bounds.y1 - m_cur_face->glyph->bitmap.rows;
-                        m_data_size = m_cur_face->glyph->bitmap.rows * m_cur_face->glyph->bitmap.pitch; 
+                        m_data_size = m_cur_face->glyph->bitmap.rows * m_cur_face->glyph->bitmap.pitch;
                         m_data_type = glyph_data_color;
+                        m_color_data.assign(m_cur_face->glyph->bitmap.buffer,
+                                            m_cur_face->glyph->bitmap.buffer + m_data_size);
                         m_advance_x = int26p6_to_dbl(m_cur_face->glyph->advance.x);
                         m_advance_y = int26p6_to_dbl(m_cur_face->glyph->advance.y);
                         return true;
                     }
                     break;
                 }
-                
+
             case glyph_ren_native_gray8:
                 m_last_error = FT_Render_Glyph(m_cur_face->glyph, FT_RENDER_MODE_NORMAL);
                 if(m_last_error == 0)
                 {
-                    decompose_ft_bitmap_gray8(m_cur_face->glyph->bitmap, 
+                    decompose_ft_bitmap_gray8(m_cur_face->glyph->bitmap,
                                               m_cur_face->glyph->bitmap_left,
-                                              m_flip_y ? -m_cur_face->glyph->bitmap_top : 
+                                              m_flip_y ? -m_cur_face->glyph->bitmap_top :
                                                           m_cur_face->glyph->bitmap_top,
                                               m_flip_y,
                                               m_rasterizer,
@@ -1053,7 +1219,7 @@ namespace agg
                     m_bounds.y1 = m_scanlines_aa.min_y();
                     m_bounds.x2 = m_scanlines_aa.max_x() + 1;
                     m_bounds.y2 = m_scanlines_aa.max_y() + 1;
-                    m_data_size = m_scanlines_aa.byte_size(); 
+                    m_data_size = m_scanlines_aa.byte_size();
                     m_data_type = glyph_data_gray8;
                     m_advance_x = int26p6_to_dbl(m_cur_face->glyph->advance.x);
                     m_advance_y = int26p6_to_dbl(m_cur_face->glyph->advance.y);
@@ -1069,7 +1235,7 @@ namespace agg
                     {
                         m_path32.remove_all();
                         if(decompose_ft_outline(m_cur_face->glyph->outline,
-                                                m_flip_y, 
+                                                m_flip_y,
                                                 m_affine,
                                                 m_path32))
                         {
@@ -1090,7 +1256,7 @@ namespace agg
                     {
                         m_path16.remove_all();
                         if(decompose_ft_outline(m_cur_face->glyph->outline,
-                                                m_flip_y, 
+                                                m_flip_y,
                                                 m_affine,
                                                 m_path16))
                         {
@@ -1118,7 +1284,7 @@ namespace agg
                     {
                         m_path32.remove_all();
                         decompose_ft_outline(m_cur_face->glyph->outline,
-                                             m_flip_y, 
+                                             m_flip_y,
                                              m_affine,
                                              m_path32);
                         m_rasterizer.add_path(m_curves32);
@@ -1127,18 +1293,18 @@ namespace agg
                     {
                         m_path16.remove_all();
                         decompose_ft_outline(m_cur_face->glyph->outline,
-                                             m_flip_y, 
+                                             m_flip_y,
                                              m_affine,
                                              m_path16);
                         m_rasterizer.add_path(m_curves16);
                     }
-                    m_scanlines_bin.prepare(); // Remove all 
+                    m_scanlines_bin.prepare(); // Remove all
                     render_scanlines(m_rasterizer, m_scanline_bin, m_scanlines_bin);
                     m_bounds.x1 = m_scanlines_bin.min_x();
                     m_bounds.y1 = m_scanlines_bin.min_y();
                     m_bounds.x2 = m_scanlines_bin.max_x() + 1;
                     m_bounds.y2 = m_scanlines_bin.max_y() + 1;
-                    m_data_size = m_scanlines_bin.byte_size(); 
+                    m_data_size = m_scanlines_bin.byte_size();
                     m_data_type = glyph_data_mono;
                     m_advance_x = int26p6_to_dbl(m_cur_face->glyph->advance.x);
                     m_advance_y = int26p6_to_dbl(m_cur_face->glyph->advance.y);
@@ -1156,7 +1322,7 @@ namespace agg
                     {
                         m_path32.remove_all();
                         decompose_ft_outline(m_cur_face->glyph->outline,
-                                             m_flip_y, 
+                                             m_flip_y,
                                              m_affine,
                                              m_path32);
                         m_rasterizer.add_path(m_curves32);
@@ -1165,18 +1331,18 @@ namespace agg
                     {
                         m_path16.remove_all();
                         decompose_ft_outline(m_cur_face->glyph->outline,
-                                             m_flip_y, 
+                                             m_flip_y,
                                              m_affine,
                                              m_path16);
                         m_rasterizer.add_path(m_curves16);
                     }
-                    m_scanlines_aa.prepare(); // Remove all 
+                    m_scanlines_aa.prepare(); // Remove all
                     render_scanlines(m_rasterizer, m_scanline_aa, m_scanlines_aa);
                     m_bounds.x1 = m_scanlines_aa.min_x();
                     m_bounds.y1 = m_scanlines_aa.min_y();
                     m_bounds.x2 = m_scanlines_aa.max_x() + 1;
                     m_bounds.y2 = m_scanlines_aa.max_y() + 1;
-                    m_data_size = m_scanlines_aa.byte_size(); 
+                    m_data_size = m_scanlines_aa.byte_size();
                     m_data_type = glyph_data_gray8;
                     m_advance_x = int26p6_to_dbl(m_cur_face->glyph->advance.x);
                     m_advance_y = int26p6_to_dbl(m_cur_face->glyph->advance.y);
@@ -1201,9 +1367,9 @@ namespace agg
             {
             default: return;
             case glyph_data_mono:    m_scanlines_bin.serialize(data); break;
-            case glyph_data_color:   memcpy(data, m_cur_face->glyph->bitmap.buffer, m_data_size); break;
+            case glyph_data_color:   memcpy(data, m_color_data.data(), m_data_size); break;
             case glyph_data_gray8:   m_scanlines_aa.serialize(data);  break;
-            case glyph_data_outline: 
+            case glyph_data_outline:
                 if(m_flag32)
                 {
                     m_path32.serialize(data);

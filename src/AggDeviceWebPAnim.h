@@ -41,10 +41,15 @@ class AggDeviceWebPAnim : public AggDevice<PIXFMT> {
   }
 
   static const char* mux_error_name(WebPMuxError error_code) {
-    static constexpr const char* errors[] = {"OK", "NOT_FOUND", "INVALID_ARGUMENT", "BAD_DATA",
-                                             "MEMORY_ERROR", "NOT_ENOUGH_DATA"};
-    constexpr int num_errors = sizeof(errors) / sizeof(errors[0]);
-    return (error_code >= 0 && error_code < num_errors) ? errors[error_code] : "UNKNOWN";
+    switch (error_code) {
+    case WEBP_MUX_OK: return "OK";
+    case WEBP_MUX_NOT_FOUND: return "NOT_FOUND";
+    case WEBP_MUX_INVALID_ARGUMENT: return "INVALID_ARGUMENT";
+    case WEBP_MUX_BAD_DATA: return "BAD_DATA";
+    case WEBP_MUX_MEMORY_ERROR: return "MEMORY_ERROR";
+    case WEBP_MUX_NOT_ENOUGH_DATA: return "NOT_ENOUGH_DATA";
+    default: return "UNKNOWN";
+    }
   }
 
  public:
@@ -73,14 +78,27 @@ class AggDeviceWebPAnim : public AggDevice<PIXFMT> {
   }
 
   bool savePage() {
+    // savePageImpl owns cleanup objects (unique_ptr) and uses exceptions
+    // internally, so Rf_warning must not be called until it has returned:
+    // under options(warn = 2) a warning longjmps and would skip destructors
+    // and unwind out of the try block
+    std::string error = savePageImpl();
+    if (!error.empty()) {
+      Rf_warning("%s", error.c_str());
+      return false;
+    }
+    return true;
+  }
+
+ private:
+  std::string savePageImpl() {
     AggDevice<PIXFMT>::savePage();
     demultiply<PIXFMT>(this->pixf);
 
     try {
       WebPPicture pic;
       if (!WebPPictureInit(&pic)) {
-        Rf_warning("WebPPictureInit failed");
-        return false;
+        return "WebPPictureInit failed";
       }
       auto pic_guard = std::unique_ptr<WebPPicture, decltype(&WebPPictureFree)>(&pic, WebPPictureFree);
 
@@ -96,8 +114,7 @@ class AggDeviceWebPAnim : public AggDevice<PIXFMT> {
 
       WebPConfig config;
       if (!WebPConfigInit(&config)) {
-        Rf_warning("WebPConfigInit failed");
-        return false;
+        return "WebPConfigInit failed";
       }
       config.quality = float(quality);
       config.lossless = lossy ? 0 : 1;
@@ -107,28 +124,26 @@ class AggDeviceWebPAnim : public AggDevice<PIXFMT> {
                                                           : WebPPictureImportRGBA;
 
       if (!importer(&pic, reinterpret_cast<const uint8_t*>(this->buffer), stride)) {
-        Rf_warning("WebPPictureImport failed: %s", webp_error_name(pic.error_code));
-        return false;
+        return std::string("WebPPictureImport failed: ") + webp_error_name(pic.error_code);
       }
 
       if (!WebPEncode(&config, &pic)) {
-        Rf_warning("WebPEncode failed: %s", webp_error_name(pic.error_code));
-        return false;
+        return std::string("WebPEncode failed: ") + webp_error_name(pic.error_code);
       }
 
       if (wr.size > 0 && wr.mem != nullptr) {
         frames.emplace_back(wr.mem, wr.mem + wr.size);
       } else {
-        Rf_warning("Empty or invalid WebP frame data");
-        return false;
+        return "Empty or invalid WebP frame data";
       }
-      return true;
+      return "";
 
     } catch (const std::exception& e) {
-      Rf_warning("Exception in savePage: %s", e.what());
-      return false;
+      return std::string("Exception in savePage: ") + e.what();
     }
   }
+
+ public:
 
   void close() {
     if (!savePage()) {
